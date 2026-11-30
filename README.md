@@ -287,6 +287,7 @@ In the examples above, all three alternative styles of using **Bogus** produce t
 ### Bogus API Support
 * **`Address`**
 	* `ZipCode` - Get a zipcode.
+	* `ZipCodeByState` - Get a zipcode within the range of a given state, using the locale's postcode by state data.
 	* `City` - Get a city name.
 	* `StreetAddress` - Get a street address.
 	* `CityPrefix` - Get a city prefix.

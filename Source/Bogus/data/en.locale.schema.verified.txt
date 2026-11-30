@@ -12,6 +12,7 @@
     direction: [Array String; 8],
     direction_abbr: [Array String; 8],
     postcode: [Array String; 2],
+    postcode_by_state: [Array String; 2],
     secondary_address: [Array String; 2],
     state: [Array String; 50],
     state_abbr: [Array String; 50],

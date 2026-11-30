@@ -1,6 +1,216 @@
 ﻿{
   address: {
-    default_country: [Array String; 3]
+    default_country: [Array String; 3],
+    postcode_by_state: {
+      AK: {
+        max: 99950,
+        min: 99501
+      },
+      AL: {
+        max: 36925,
+        min: 35004
+      },
+      AR: {
+        max: 72959,
+        min: 71601
+      },
+      AZ: {
+        max: 86556,
+        min: 85001
+      },
+      CA: {
+        max: 96162,
+        min: 90001
+      },
+      CO: {
+        max: 81658,
+        min: 80001
+      },
+      CT: {
+        max: 6389,
+        min: 6001
+      },
+      DC: {
+        max: 20039,
+        min: 20001
+      },
+      DE: {
+        max: 19980,
+        min: 19701
+      },
+      FL: {
+        max: 34997,
+        min: 32004
+      },
+      GA: {
+        max: 31999,
+        min: 30001
+      },
+      HI: {
+        max: 96898,
+        min: 96701
+      },
+      IA: {
+        max: 52809,
+        min: 50001
+      },
+      ID: {
+        max: 83876,
+        min: 83201
+      },
+      IL: {
+        max: 62999,
+        min: 60001
+      },
+      IN: {
+        max: 47997,
+        min: 46001
+      },
+      KS: {
+        max: 67954,
+        min: 66002
+      },
+      KY: {
+        max: 42788,
+        min: 40003
+      },
+      LA: {
+        max: 71232,
+        min: 70001
+      },
+      MA: {
+        max: 2791,
+        min: 1001
+      },
+      MD: {
+        max: 20331,
+        min: 20331
+      },
+      ME: {
+        max: 4992,
+        min: 3901
+      },
+      MI: {
+        max: 49971,
+        min: 48001
+      },
+      MN: {
+        max: 56763,
+        min: 55001
+      },
+      MO: {
+        max: 65899,
+        min: 63001
+      },
+      MS: {
+        max: 39776,
+        min: 38601
+      },
+      MT: {
+        max: 59937,
+        min: 59001
+      },
+      NC: {
+        max: 28909,
+        min: 27006
+      },
+      ND: {
+        max: 58856,
+        min: 58001
+      },
+      NE: {
+        max: 68118,
+        min: 68001
+      },
+      NH: {
+        max: 3897,
+        min: 3031
+      },
+      NJ: {
+        max: 8989,
+        min: 7001
+      },
+      NM: {
+        max: 88441,
+        min: 87001
+      },
+      NV: {
+        max: 89883,
+        min: 88901
+      },
+      NY: {
+        max: 6390,
+        min: 6390
+      },
+      OH: {
+        max: 45999,
+        min: 43001
+      },
+      OK: {
+        max: 73199,
+        min: 73001
+      },
+      OR: {
+        max: 97920,
+        min: 97001
+      },
+      PA: {
+        max: 19640,
+        min: 15001
+      },
+      PR: {
+        max: 0,
+        min: 0
+      },
+      RI: {
+        max: 2940,
+        min: 2801
+      },
+      SC: {
+        max: 29948,
+        min: 29001
+      },
+      SD: {
+        max: 57799,
+        min: 57001
+      },
+      TN: {
+        max: 38589,
+        min: 37010
+      },
+      TX: {
+        max: 73301,
+        min: 73301
+      },
+      UT: {
+        max: 84784,
+        min: 84001
+      },
+      VA: {
+        max: 20041,
+        min: 20040
+      },
+      VT: {
+        max: 5495,
+        min: 5001
+      },
+      WA: {
+        max: 99403,
+        min: 98001
+      },
+      WI: {
+        max: 54990,
+        min: 53001
+      },
+      WV: {
+        max: 26886,
+        min: 24701
+      },
+      WY: {
+        max: 83128,
+        min: 82001
+      }
+    }
   },
   internet: {
     domain_suffix: [Array String; 7]

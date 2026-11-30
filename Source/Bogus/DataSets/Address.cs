@@ -1,4 +1,5 @@
 ﻿using System;
+using Bogus.Bson;
 
 namespace Bogus.DataSets;
 
@@ -32,6 +33,27 @@ public class Address : DataSet
    public string ZipCode(string format = null)
    {
       return format == null ? GetFormattedValue("postcode") : Random.Replace(format);
+   }
+
+   /// <summary>
+   /// Get a zipcode within the range of a given state, using the locale's
+   /// postcode by state data. If the locale has no range for the state,
+   /// a random zipcode from <see cref="ZipCode(string)"/> is returned instead.
+   /// </summary>
+   /// <param name="state">
+   /// The state abbreviation, for example "TX". It must match the case used in the locale data.
+   /// </param>
+   /// <returns>A random zipcode within the given state's range.</returns>
+   public string ZipCodeByState(string state)
+   {
+      if( state != null && Get("postcode_by_state") is BObject ranges && ranges[state] is BObject range )
+      {
+         var min = int.Parse(range["min"].StringValue);
+         var max = int.Parse(range["max"].StringValue);
+         return Random.Number(min, max).ToString();
+      }
+
+      return ZipCode();
    }
 
    /// <summary>

@@ -109,6 +109,40 @@ public class AddressTest : SeededTest
    }
 
    [Fact]
+   public void can_get_a_zipcode_by_state()
+   {
+      var a = new Address("en_US");
+      a.ZipCodeByState("CA").Should().Be("93719");
+   }
+
+   [Theory]
+   [InlineData("CA", 90001, 96162)]
+   [InlineData("AK", 99501, 99950)]
+   [InlineData("CT", 6001, 6389)]
+   public void zipcode_by_state_is_within_the_state_range(string state, int min, int max)
+   {
+      var a = new Address("en_US");
+      for( var i = 0; i < 100; i++ )
+      {
+         int.Parse(a.ZipCodeByState(state)).Should().BeInRange(min, max);
+      }
+   }
+
+   [Theory]
+   [InlineData("en_US", "XX")]
+   [InlineData("en_US", "ca")]
+   [InlineData("en_US", null)]
+   [InlineData("en", "CA")]
+   [InlineData("en_CA", "ON")]
+   public void zipcode_by_state_falls_back_to_a_zipcode_when_the_locale_has_no_range(string locale, string state)
+   {
+      var byState = new Address(locale) { Random = new Randomizer(1337) };
+      var zipCode = new Address(locale) { Random = new Randomizer(1337) };
+
+      byState.ZipCodeByState(state).Should().Be(zipCode.ZipCode());
+   }
+
+   [Fact]
    public void can_get_a_city_prefix()
    {
       address.CityPrefix().Should().Be("New");

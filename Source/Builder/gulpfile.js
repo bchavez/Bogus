@@ -42,9 +42,6 @@ function importLocalesJsonTask(){
          // Transform Step: Mime Types
          transformMimeTypes(locale);
 
-         // Transform Step: Postcode By State
-         transformPostCodeByState(locale);
-
          removeAvatarUri(locale);
 
          ensureAllArraysAreStrings(locale);
@@ -111,11 +108,6 @@ function removeAvatarUri(obj){
       log("Removing internet.avatar_uri");
       delete obj.internet.avatar_uri;
    }
-}
-
-function transformPostCodeByState(obj) {
-   if (obj.address && obj.address.postcode_by_state)
-      delete obj.address.postcode_by_state;
 }
 
 function ensureAllArraysAreStrings(obj) {

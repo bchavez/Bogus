@@ -805,28 +805,16 @@ public class Randomizer
    {
       var ts = timestamp ?? DateTimeOffset.UtcNow;
       var unixMs = (long)(ts.UtcDateTime - UnixEpoch).TotalMilliseconds;
+      if( unixMs < 0 || unixMs > 0xFFFFFFFFFFFFL )
+         throw new ArgumentOutOfRangeException(nameof(timestamp), "The timestamp must fit in the UUID v7 48-bit Unix millisecond field.");
 
       var randomBytes = this.Bytes(10);
-      var guidBytes = new byte[16];
-      
-      // 48-bit Unix timestamp in milliseconds (mapped to .NET Guid little-endian layout)
-      guidBytes[0] = (byte)(unixMs >> 16);
-      guidBytes[1] = (byte)(unixMs >> 24);
-      guidBytes[2] = (byte)(unixMs >> 32);
-      guidBytes[3] = (byte)(unixMs >> 40);
+      var hex = unixMs.ToString("x12")
+         + "7" + (randomBytes[0] & 0x0F).ToString("x1") + randomBytes[1].ToString("x2")
+         + ((randomBytes[2] & 0x3F) | 0x80).ToString("x2")
+         + BitConverter.ToString(randomBytes, 3, 7).Replace("-", "").ToLowerInvariant();
 
-      guidBytes[4] = (byte)unixMs;
-      guidBytes[5] = (byte)(unixMs >> 8);
-
-      // Version 7 (0111) + 12 bits of rand_a
-      guidBytes[6] = randomBytes[1];
-      guidBytes[7] = (byte)((randomBytes[0] & 0x0F) | 0x70);
-
-      // Variant (10) + 62 bits of rand_b
-      guidBytes[8] = (byte)((randomBytes[2] & 0x3F) | 0x80);
-      Array.Copy(randomBytes, 3, guidBytes, 9, 7);
-
-      return new Guid(guidBytes);
+      return System.Guid.ParseExact(hex, "N");
    }
 
    /// <summary>

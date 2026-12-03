@@ -578,6 +578,7 @@ public class RandomizerTest : SeededTest
       var parts = guid1.ToString().Split('-');
       parts[2][0].Should().Be('7');
       parts[3][0].Should().BeOneOf('8', '9', 'a', 'b');
+      Convert.ToInt64(parts[0] + parts[1], 16).Should().Be(timestamp.ToUnixTimeMilliseconds());
    }
 
    [Fact]
@@ -601,6 +602,16 @@ public class RandomizerTest : SeededTest
       var guid2 = r.GuidVersion7(later);
 
       string.CompareOrdinal(guid1.ToString(), guid2.ToString()).Should().BeLessThan(0);
+   }
+
+   [Fact]
+   public void guid_v7_rejects_timestamp_before_unix_epoch()
+   {
+      var timestamp = new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero).AddMilliseconds(-1);
+
+      Action action = () => r.GuidVersion7(timestamp);
+
+      action.Should().Throw<ArgumentOutOfRangeException>();
    }
 
 }

@@ -20,6 +20,8 @@ public class Randomizer
    public static Random Seed = new();
 
    internal static Lazy<object> Locker = new(() => new object(), LazyThreadSafetyMode.ExecutionAndPublication);
+   
+   private static readonly DateTime UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
    /// <summary>
    /// Constructor that uses the global static `<see cref="Seed"/>.
@@ -785,7 +787,7 @@ public class Randomizer
       var guidBytes = this.Bytes(16);
       return new Guid(guidBytes);
    }
-
+   
    /// <summary>
    /// Get a random GUID. Alias for Randomizer.Guid().
    /// </summary>
@@ -793,6 +795,47 @@ public class Randomizer
    {
       var guidBytes = this.Bytes(16);
       return new Guid(guidBytes);
+   }
+   
+   /// <summary>
+   /// Get a random GUID v7.
+   /// </summary>
+   /// <param name="timestamp">Optional timestamp for the UUID v7.</param>
+   public Guid GuidVersion7(DateTimeOffset? timestamp = null)
+   {
+      var ts = timestamp ?? DateTimeOffset.UtcNow;
+      var unixMs = (long)(ts.UtcDateTime - UnixEpoch).TotalMilliseconds;
+
+      var randomBytes = this.Bytes(10);
+      var guidBytes = new byte[16];
+      
+      // 48-bit Unix timestamp in milliseconds (mapped to .NET Guid little-endian layout)
+      guidBytes[0] = (byte)(unixMs >> 16);
+      guidBytes[1] = (byte)(unixMs >> 24);
+      guidBytes[2] = (byte)(unixMs >> 32);
+      guidBytes[3] = (byte)(unixMs >> 40);
+
+      guidBytes[4] = (byte)unixMs;
+      guidBytes[5] = (byte)(unixMs >> 8);
+
+      // Version 7 (0111) + 12 bits of rand_a
+      guidBytes[6] = randomBytes[1];
+      guidBytes[7] = (byte)((randomBytes[0] & 0x0F) | 0x70);
+
+      // Variant (10) + 62 bits of rand_b
+      guidBytes[8] = (byte)((randomBytes[2] & 0x3F) | 0x80);
+      Array.Copy(randomBytes, 3, guidBytes, 9, 7);
+
+      return new Guid(guidBytes);
+   }
+
+   /// <summary>
+   /// Get a random GUID v7. Alias for Randomizer.GuidVersion7().
+   /// </summary>
+   /// <param name="timestamp">Optional timestamp for the UUID v7.</param>
+   public Guid UuidVersion7(DateTimeOffset? timestamp = null)
+   {
+      return this.GuidVersion7(timestamp);
    }
 
    /// <summary>

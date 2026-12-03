@@ -561,4 +561,57 @@ public class RandomizerTest : SeededTest
       collectionAction.Should().Throw<ArgumentException>()
          .Where(ex => ex.Message.StartsWith("The collection is empty. There are no items to select."));
    }
+   
+   [Fact]
+   public void can_generate_deterministic_guid_v7()
+   {
+      var timestamp = new DateTimeOffset(2026, 12, 3, 18, 0, 0, TimeSpan.Zero);
+
+      var r1 = new Randomizer(1337);
+      var r2 = new Randomizer(1337);
+
+      var guid1 = r1.GuidVersion7(timestamp);
+      var guid2 = r2.GuidVersion7(timestamp);
+
+      guid1.Should().Be(guid2);
+
+      var parts = guid1.ToString().Split('-');
+      parts[2][0].Should().Be('7');
+      parts[3][0].Should().BeOneOf('8', '9', 'a', 'b');
+      Convert.ToInt64(parts[0] + parts[1], 16).Should().Be(timestamp.ToUnixTimeMilliseconds());
+   }
+
+   [Fact]
+   public void can_generate_uuid_v7_alias()
+   {
+      var timestamp = new DateTimeOffset(2026, 12, 3, 18, 0, 0, TimeSpan.Zero);
+
+      var r1 = new Randomizer(1337);
+      var r2 = new Randomizer(1337);
+
+      r1.UuidVersion7(timestamp).Should().Be(r2.GuidVersion7(timestamp));
+   }
+
+   [Fact]
+   public void guid_v7_preserves_chronological_order()
+   {
+      var earlier = new DateTimeOffset(2026, 1, 1, 0, 0, 0, TimeSpan.Zero);
+      var later = earlier.AddMilliseconds(10);
+
+      var guid1 = r.GuidVersion7(earlier);
+      var guid2 = r.GuidVersion7(later);
+
+      string.CompareOrdinal(guid1.ToString(), guid2.ToString()).Should().BeLessThan(0);
+   }
+
+   [Fact]
+   public void guid_v7_rejects_timestamp_before_unix_epoch()
+   {
+      var timestamp = new DateTimeOffset(1970, 1, 1, 0, 0, 0, TimeSpan.Zero).AddMilliseconds(-1);
+
+      Action action = () => r.GuidVersion7(timestamp);
+
+      action.Should().Throw<ArgumentOutOfRangeException>();
+   }
+
 }

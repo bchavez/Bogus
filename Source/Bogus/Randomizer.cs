@@ -20,6 +20,8 @@ public class Randomizer
    public static Random Seed = new();
 
    internal static Lazy<object> Locker = new(() => new object(), LazyThreadSafetyMode.ExecutionAndPublication);
+   
+   private static readonly DateTime UnixEpoch = new DateTime(1970, 1, 1, 0, 0, 0, DateTimeKind.Utc);
 
    /// <summary>
    /// Constructor that uses the global static `<see cref="Seed"/>.
@@ -785,7 +787,7 @@ public class Randomizer
       var guidBytes = this.Bytes(16);
       return new Guid(guidBytes);
    }
-
+   
    /// <summary>
    /// Get a random GUID. Alias for Randomizer.Guid().
    /// </summary>
@@ -793,6 +795,35 @@ public class Randomizer
    {
       var guidBytes = this.Bytes(16);
       return new Guid(guidBytes);
+   }
+   
+   /// <summary>
+   /// Get a random GUID v7.
+   /// </summary>
+   /// <param name="timestamp">Optional timestamp for the UUID v7.</param>
+   public Guid GuidVersion7(DateTimeOffset? timestamp = null)
+   {
+      var ts = timestamp ?? DateTimeOffset.UtcNow;
+      var unixMs = (long)(ts.UtcDateTime - UnixEpoch).TotalMilliseconds;
+      if( unixMs < 0 || unixMs > 0xFFFFFFFFFFFFL )
+         throw new ArgumentOutOfRangeException(nameof(timestamp), "The timestamp must fit in the UUID v7 48-bit Unix millisecond field.");
+
+      var randomBytes = this.Bytes(10);
+      var hex = unixMs.ToString("x12")
+         + "7" + (randomBytes[0] & 0x0F).ToString("x1") + randomBytes[1].ToString("x2")
+         + ((randomBytes[2] & 0x3F) | 0x80).ToString("x2")
+         + BitConverter.ToString(randomBytes, 3, 7).Replace("-", "").ToLowerInvariant();
+
+      return System.Guid.ParseExact(hex, "N");
+   }
+
+   /// <summary>
+   /// Get a random GUID v7. Alias for Randomizer.GuidVersion7().
+   /// </summary>
+   /// <param name="timestamp">Optional timestamp for the UUID v7.</param>
+   public Guid UuidVersion7(DateTimeOffset? timestamp = null)
+   {
+      return this.GuidVersion7(timestamp);
    }
 
    /// <summary>

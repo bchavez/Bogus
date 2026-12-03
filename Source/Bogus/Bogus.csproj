@@ -5,6 +5,7 @@
     <PackageReleaseNotes></PackageReleaseNotes>
     <Version>0.0.0-localbuild</Version>
     <Authors>Brian Chavez</Authors>
+    <Copyright>Copyright (c) 2015 Brian Chavez</Copyright>
     <TargetFrameworks>net40;netstandard1.3;netstandard2.0;net6.0</TargetFrameworks>
     <CodeAnalysisRuleSet>Bogus.ruleset</CodeAnalysisRuleSet>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>

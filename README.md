@@ -480,6 +480,8 @@ In the examples above, all three alternative styles of using **Bogus** produce t
 	* `WordsArray` - Get a range of words in an array (English).
 	* `Guid` - Get a random GUID.
 	* `Uuid` - Get a random GUID. Alias for Randomizer.Guid().
+    * `GuidVersion7` - Get a random GUID v7.
+	* `UuidVersion7` - Get a random GUID v7. Alias for Randomizer.GuidVersion7().
 	* `RandomLocale` - Returns a random locale.
 	* `AlphaNumeric` - Returns a random set of alpha numeric characters 0-9, a-z.
 	* `Hexadecimal` - Generates a random hexadecimal string.

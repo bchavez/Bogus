@@ -173,4 +173,20 @@ public class NameTests : SeededTest
       n = new Name("ge") { Random = new Randomizer(31337) };
       n.FirstName().Should().Be("ხირხელა");
    }
+
+   [Theory]
+   [InlineData("zh_CN")]
+   [InlineData("zh_TW")]
+   public void chinese_full_name_should_be_surname_then_given_name_without_space(string locale)
+   {
+      var expectedNameGenerator = new Name(locale) { Random = new Randomizer(31337) };
+      var expectedFirstName = expectedNameGenerator.FirstName();
+      var expectedLastName = expectedNameGenerator.LastName();
+
+      var fullNameGenerator = new Name(locale) { Random = new Randomizer(31337) };
+      var fullName = fullNameGenerator.FullName();
+
+      fullName.Should().Be($"{expectedLastName}{expectedFirstName}");
+      fullName.Should().NotContain(" ");
+   }
 }

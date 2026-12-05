@@ -200,6 +200,16 @@ public class PersonTest : SeededTest
       p.FullName.Should().Be($"{p.FirstName} {p.LastName}");
    }
 
+   [Theory]
+   [InlineData("zh_CN")]
+   [InlineData("zh_TW")]
+   public void chinese_person_full_name_should_be_surname_then_given_name_without_space(string locale)
+   {
+      var p = new Person(locale);
+      p.FullName.Should().Be($"{p.LastName}{p.FirstName}");
+      p.FullName.Should().NotContain(" ");
+   }
+
    [Fact]
    public void can_use_local_seed_for_person()
    {

@@ -95,7 +95,7 @@ public class Person : IHasRandomizer, IHasContext
       this.Gender = this.Random.Enum<Name.Gender>();
       this.FirstName = this.DsName.FirstName(this.Gender);
       this.LastName = this.DsName.LastName(this.Gender);
-      this.FullName = $"{this.FirstName} {this.LastName}";
+      this.FullName = this.DsName.FormatFullName(this.FirstName, this.LastName);
 
       this.UserName = this.DsInternet.UserName(this.FirstName, this.LastName);
       this.Email = this.DsInternet.Email(this.FirstName, this.LastName);

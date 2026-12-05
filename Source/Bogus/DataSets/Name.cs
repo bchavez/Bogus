@@ -1,4 +1,6 @@
-﻿namespace Bogus.DataSets;
+﻿using System;
+
+namespace Bogus.DataSets;
 
 /// <summary>
 /// Methods for generating names
@@ -86,7 +88,18 @@ public class Name : DataSet
       if ( SupportsGenderFirstNames && SupportsGenderLastNames )
         gender ??= this.Random.Enum<Gender>();
 
-      return $"{FirstName(gender)} {LastName(gender)}";
+      return FormatFullName(FirstName(gender), LastName(gender));
+   }
+
+   internal string FormatFullName(string firstName, string lastName)
+   {
+      if (string.Equals(this.Locale, "zh_CN", StringComparison.OrdinalIgnoreCase)
+         || string.Equals(this.Locale, "zh_TW", StringComparison.OrdinalIgnoreCase))
+      {
+         return $"{lastName}{firstName}";
+      }
+
+      return $"{firstName} {lastName}";
    }
 
    /// <summary>

@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using Bogus.DataSets;
 using Bogus.Extensions.Sweden;
@@ -9,6 +10,25 @@ namespace Bogus.Tests.ExtensionTests;
 
 public class SwedishExtensionTest : SeededTest
 {
+   [Fact]
+   public void swedish_dates_use_the_gregorian_calendar_regardless_of_current_culture()
+   {
+      var previous = CultureInfo.CurrentCulture;
+      try
+      {
+         CultureInfo.CurrentCulture = new CultureInfo("ar-SA", false);
+         var person = new Faker("sv").Person;
+         person.DateOfBirth = new DateTime(1970, 6, 13);
+
+         person.Personnummer().Should().StartWith("19700613");
+         person.Samordningsnummer().Should().StartWith("19700673");
+      }
+      finally
+      {
+         CultureInfo.CurrentCulture = previous;
+      }
+   }
+
    [Fact]
    public void can_create_valid_swedish_personnummer()
    {

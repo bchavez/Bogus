@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Linq;
 using Bogus.DataSets;
 using static Bogus.DataSets.Name;
@@ -82,7 +83,10 @@ public static class ExtensionsForSweden
    {
       var genderNumber = GetGenderNumber(r, gender);
       var offsetDay = dateOfBirth.Day + dayOffset;
-      var p = dateOfBirth.ToString("yyyyMM") + offsetDay.ToString("00") + dateOfBirth.ToString("ff") + genderNumber;
+      var p = dateOfBirth.ToString("yyyyMM", CultureInfo.InvariantCulture)
+         + offsetDay.ToString("00", CultureInfo.InvariantCulture)
+         + dateOfBirth.ToString("ff", CultureInfo.InvariantCulture)
+         + genderNumber.ToString(CultureInfo.InvariantCulture);
       var checksum = GetLuhn(p.Substring(2));
       return p + checksum;
    }

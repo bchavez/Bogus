@@ -73,6 +73,13 @@ public class Binder : IBinder
                   return false;
                }
 
+               if( m.GetCustomAttributes(typeof(ObsoleteAttribute), true).OfType<ObsoleteAttribute>().Any(a => a.IsError) )
+               {
+                  //Ignore [Obsolete(..., true)] members because the compiler prevents referencing them.
+                  //GitHub Issue #450
+                  return false;
+               }
+
                if( m is PropertyInfo pi )
                {
                   return pi.CanWrite;
